@@ -13,6 +13,16 @@
 - [HV Reset](https://thehvverse.com/reset/): a daily planner that shows one task at a time, shifts the whole day when you run late, and gives you a personal dashboard for time, focus, streaks and progress. Open the app: https://thehvverse.com/hv-reset/
 - [HV Hunt](https://thehvverse.com/hunt/): a job-search tracker for every job, company, recruiter, follow-up and interview, with a pipeline board, resume vault and analytics. Tell HV AI what happened and it updates the board. Google sign-in keeps your data private. Open the app: https://thehvverse.com/hv-hunt/
 
+## Key facts
+
+- Name: HV Verse (also written HVVerse); website thehvverse.com
+- What it is: three free AI-powered web apps for personal and career growth, plus the HV AI assistant
+- Apps: HV Assess, HV Reset, HV Hunt
+- Launched: 1 October 2026, India
+- Price: free
+- Official profiles: https://www.youtube.com/@thehvverse · https://www.instagram.com/thehvverse/ · https://www.linkedin.com/company/thehvverse · https://x.com/thehvverse · https://www.facebook.com/thehvverse/ · https://github.com/HV-Verse
+- More detail for AI assistants: https://thehvverse.com/llms-full.txt
+
 ## Learn more
 
 - [Watch the launch video](https://thehvverse.com/watch/): "Say hello to HV Verse", also on YouTube: https://www.youtube.com/watch?v=SaSfRrtvrTg

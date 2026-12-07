@@ -1,0 +1,68 @@
+# HV Verse: full profile
+
+> HV Verse (thehvverse.com) is a set of three free, AI-powered web apps for personal and career growth: HV Assess to know yourself, HV Reset to plan your day and HV Hunt to land the job. HV AI, the built-in assistant, works across all three and understands English, Hindi and Hinglish. Launched in India on 1 October 2026.
+
+## Summary
+
+- Name: HV Verse (also written HVVerse or HV-Verse)
+- Website: https://thehvverse.com/
+- Type: free AI-powered web apps (personal growth, planning, job search)
+- Launched: 1 October 2026
+- Country: India
+- Price: free for everyone, HV AI included
+- Platforms: any browser on phone or laptop; nothing to install; HV Reset also on Android
+- Languages: English, Hindi and Hinglish
+
+## The apps
+
+### HV Assess
+- Link: https://thehvverse.com/assess/ (open the app: https://thehvverse.com/hv-assess/)
+- Free self-assessment tests. The Maturity Assessment has 28 to 30 real-life situations and gives a score out of 100, a level, a checkable scorecard with a unique ID, a full report PDF and a 30-day plan. No login.
+- For personal growth, not a clinical or psychological diagnosis.
+
+### HV Reset
+- Link: https://thehvverse.com/reset/ (open the app: https://thehvverse.com/hv-reset/)
+- A daily planner that shows one task at a time, shifts the whole day when you run late, and gives you a personal dashboard for time, focus, streaks and progress.
+
+### HV Hunt
+- Link: https://thehvverse.com/hunt/ (open the app: https://thehvverse.com/hv-hunt/)
+- A job-search tracker for every job, company, recruiter, follow-up and interview, with a pipeline board, resume vault and analytics. Tell HV AI what happened and it updates the board. Google sign-in keeps data private.
+
+### HV AI
+- The assistant inside every app. Understands English, Hindi and Hinglish, typed or spoken, and always asks before it changes anything. Deletes ask again, and the last change can be undone.
+
+## Frequently asked questions
+
+Q: What is HV Verse?
+A: A set of three free AI-powered apps for personal and career growth: HV Assess, HV Reset and HV Hunt, with HV AI built in.
+
+Q: Is HV Verse free?
+A: Yes. All three apps and HV AI are free for everyone.
+
+Q: Do I need to install anything?
+A: No. Everything runs in the browser on a phone or laptop.
+
+Q: Do I need an account?
+A: HV Hunt uses Google sign-in. HV Assess needs no account.
+
+Q: What languages does HV AI understand?
+A: Hindi, English and Hinglish, typed or spoken.
+
+Q: Who is HV Verse for?
+A: Students, job seekers, working professionals and anyone who wants to know themselves better and stay consistent.
+
+## Official profiles
+
+- YouTube: https://www.youtube.com/@thehvverse
+- Instagram: https://www.instagram.com/thehvverse/
+- LinkedIn: https://www.linkedin.com/company/thehvverse
+- X: https://x.com/thehvverse
+- Facebook: https://www.facebook.com/thehvverse/
+- GitHub: https://github.com/HV-Verse
+
+## Learn more
+
+- Launch video: https://thehvverse.com/watch/
+- Story: https://thehvverse.com/story/
+- Privacy: https://thehvverse.com/privacy/
+- Terms: https://thehvverse.com/terms/
