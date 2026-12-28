@@ -66,7 +66,7 @@
     }
 
     sel.innerHTML = kinds.map((x) => `<option>${x.name}</option>`).join("") + "<option>Something else</option>";
-    let mail = ""; const errs = all(".err", p), to = $(".mail").textContent;
+    let mail = ""; const errs = all(".err", p), to = document.body.dataset.mail || $(".mail").textContent;
     $("form").onsubmit = (e) => {
       e.preventDefault(); const el = (i) => $(`#${k}-${i}`), v = (i) => el(i).value.trim(), eng = all(".ck input", p).filter((c) => c.checked).map((c) => c.value);
       errs[0].textContent = v("name") ? "" : "Please write your name."; errs[1].textContent = v("biz") ? "" : "Please write the name of your business."; errs[2].textContent = eng.length ? "" : "Please choose at least one.";
