@@ -92,6 +92,7 @@
     states.push([st, () => { if (!key) return; press($(".look"), $(`[data-look=${st.look}]`)); press($(".sw"), $(`[data-c="${st.colour}"]`)); draw(); }]);
   });
   show(true);
+  all("footer>p").forEach((e) => { e.innerHTML = e.innerHTML.replace("© 2026", "© " + Math.max(2026, new Date().getFullYear())); });
 
   const fields = all("input,select,textarea"), hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => ({ f: fields.map((f) => [f.id, f.type === "checkbox" ? f.checked : f.value]), s: states.map(([s]) => ({ ...s })) }));
