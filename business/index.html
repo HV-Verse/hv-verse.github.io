@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://thehvverse.com/business/img/share-hub.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Tests, daily plans and answers for coaching centres, schools and companies.">
 <link rel="icon" href="img/hv-verse.svg">
-<link rel="stylesheet" href="style.css?v=0f51fa77">
+<link rel="stylesheet" href="style.css?v=6e9d3cdd">
 </head>
 <body data-mail="support@thehvverse.com">
 <!--email_off--><div class="portal p-hub" data-p="hub" data-at="thehvverse.com/business">
@@ -30,18 +30,20 @@
 <div class="stackp"><form novalidate>
 <label for="hub-name">Your name<input id="hub-name" type="text" autocomplete="name" maxlength="80"><span class="err" role="alert"></span></label>
 <label for="hub-biz">Business<input id="hub-biz" type="text" autocomplete="organization" maxlength="80"><span class="err" role="alert"></span></label>
+<label class="w" for="hub-to">Your email or phone number<input id="hub-to" type="text" autocomplete="email" maxlength="120"><span class="err" role="alert"></span></label>
 <label for="hub-kind">Kind of business<select id="hub-kind"></select></label>
 <label for="hub-size">How many people will use it<select id="hub-size"><option>Up to 100</option><option>100 to 500</option><option>500 to 1,000</option><option>1,000 to 5,000</option><option>More than 5,000</option></select></label>
 <fieldset class="w"><legend>What do you want to see?</legend><div class="ck"><label for="hub-e-assess"><input type="checkbox" id="hub-e-assess" value="HV Assess">HV Assess</label><label for="hub-e-reset"><input type="checkbox" id="hub-e-reset" value="HV Reset">HV Reset</label><label for="hub-e-ai"><input type="checkbox" id="hub-e-ai" value="HV AI">HV AI</label></div><span class="err" role="alert"></span></fieldset>
 <label class="w" for="hub-brand">Branding<select id="hub-brand"><option>Not sure yet</option><option>HV branding</option><option>Our own branding</option></select></label>
 <label class="w" for="hub-text">What should it solve for you?<textarea id="hub-text" rows="3" maxlength="800"></textarea></label>
-<div class="w"><button class="btn" type="submit">Write my message</button></div></form>
-<div class="out" hidden><h3 tabindex="-1">Your message is ready to send</h3><p class="mailtext"></p><div class="row"><a class="btn mailgo" href="mailto:support@thehvverse.com">Open in my mail app</a><button class="copy mailcopy" type="button">Copy the text</button></div><p class="note">It is not sent yet. Send it to support@thehvverse.com from your own mail.</p></div></div></div></section></main>
+<label class="hide" aria-hidden="true">Leave this empty<input id="hub-x" type="text" tabindex="-1" autocomplete="off"></label>
+<div class="w sendrow"><button class="btn" type="submit">Send</button><p class="note">We use this only to answer you.</p><p class="err sayno" role="alert"></p></div></form>
+<div class="sent" hidden><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.5L19 7.5"/></svg></span><h3 tabindex="-1"></h3><p class="senttext"></p><button class="btn o again" type="button">Write another one</button></div>
+<div class="out" hidden><h3>Your text is still here</h3><p class="mailtext"></p><div class="row"><a class="btn o mailgo" href="mailto:support@thehvverse.com">Send it by mail</a><button class="copy mailcopy" type="button">Copy the text</button></div></div></div></div></section></main>
 <section class="band next"><div class="end"><h2>See it with your own kind of work</h2><a class="btn" href="#hub-contact">Ask for a demo</a></div></section>
 <footer><div class="fl"><a class="brand" href="#hub"><img src="img/hv-verse.svg" alt="" width="28" height="28"><span>HV Verse</span></a><ul><li><a href="https://assess.thehvverse.com/business/">HV Assess</a></li><li><a href="https://reset.thehvverse.com/business/">HV Reset</a></li><li><a href="https://ai.thehvverse.com/business/">HV AI</a></li><li><a href="https://thehvverse.com/">Apps for yourself</a></li><li><a href="https://thehvverse.com/privacy/">Privacy</a></li></ul></div><p>© 2026 HV Verse. All names and results in the pictures are made up.</p></footer>
 </div><!--/email_off-->
 <script src="data.js?v=2140e5e8"></script>
-<script src="app.js?v=6b4e4428"></script>
-<script>document.querySelectorAll('footer>p').forEach(function(e){e.innerHTML=e.innerHTML.replace('© 2026','© '+Math.max(2026,new Date().getFullYear()))})</script>
+<script src="app.js?v=670bf0a7"></script>
 </body>
 </html>

@@ -20,6 +20,13 @@
   document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) { e.preventDefault(); show(); } });
   addEventListener("hashchange", () => show());
 
+  const ASK = document.body.dataset.ask || "https://partners.thehvverse.com/ask";
+  const call = async (body) => { try { return await (await fetch(ASK, { method: body ? "POST" : "GET", headers: body ? { "Content-Type": "application/json" } : {}, body: body && JSON.stringify(body), signal: AbortSignal.timeout(15000) })).json(); } catch (e) { return null; } };
+  const ticket = async () => {
+    const at = Date.now(), t = await call(); if (!t || !t.ticket) throw new Error("no ticket"); const pre = t.ticket.split(".").slice(0, 2).join(".") + ".", enc = new TextEncoder();
+    for (let i = 0; ; i += 64) { const l = await Promise.all(Array.from({ length: 64 }, (_, n) => crypto.subtle.digest("SHA-256", enc.encode(pre + (i + n))))), hit = l.findIndex((h) => { const x = new DataView(h).getUint32(0); return Math.clz32(x) >= t.bits; }); if (hit >= 0) return { ticket: t.ticket, sum: String(i + hit), at }; }
+  };
+
   const COLOURS = [["#1F5FBF", "Blue"], ["#0F766E", "Teal"], ["#9A3412", "Rust"], ["#6D28D9", "Violet"], ["#A3154B", "Pink"]];
   const OURS = { a: "#127A4F", r: "#3F62B5", i: "#5146C8" }; const LEVELS = [["Mirrors", 38], ["Refraction", 75], ["Lens power", 88]];
   const SCREENS = {
@@ -66,14 +73,21 @@
     }
 
     sel.innerHTML = kinds.map((x) => `<option>${x.name}</option>`).join("") + "<option>Something else</option>";
-    let mail = ""; const errs = all(".err", p), to = document.body.dataset.mail || $(".mail").textContent;
-    $("form").onsubmit = (e) => {
-      e.preventDefault(); const el = (i) => $(`#${k}-${i}`), v = (i) => el(i).value.trim(), eng = all(".ck input", p).filter((c) => c.checked).map((c) => c.value);
-      errs[0].textContent = v("name") ? "" : "Please write your name."; errs[1].textContent = v("biz") ? "" : "Please write the name of your business."; errs[2].textContent = eng.length ? "" : "Please choose at least one.";
-      const bad = !v("name") ? el("name") : !v("biz") ? el("biz") : !eng.length ? $(".ck input") : null; if (bad) { $(".out").hidden = true; bad.focus(); return; }
-      mail = `Hello HV Verse team,\n\nwe would like to see a demo.\n\nBusiness: ${v("biz")}\nKind: ${v("kind")}\nPeople: ${v("size")}\nEngines: ${eng.join(", ")}\nBranding: ${v("brand")}${v("text") ? "\n\n" + v("text") : ""}\n\n${v("name")}`;
-      $(".mailtext").textContent = mail; $(".mailgo").href = `mailto:${to}?subject=` + encodeURIComponent("Demo for " + v("biz")) + "&body=" + encodeURIComponent(mail.replace(/\n/g, "\r\n")); $(".out").hidden = false; $(".out h3").focus({ preventScroll: true }); $(".out").scrollIntoView({ block: "nearest" });
+    let mail = "", work = null; const errs = all(".err", p), to = document.body.dataset.mail || $(".mail").textContent, el = (i) => $(`#${k}-${i}`), v = (i) => el(i).value.trim(), send = $("form [type=submit]"), begin = () => (work = work || ticket().catch(() => (work = null)));
+    $("form").addEventListener("input", begin); ["name", "biz", "to"].forEach((i, n) => el(i).addEventListener("input", () => (errs[n].textContent = "")));
+    $("form").onsubmit = async (e) => {
+      e.preventDefault(); if (send.disabled) return; const eng = all(".ck input", p).filter((c) => c.checked).map((c) => c.value), say = (n, t) => (errs[n].textContent = t);
+      say(0, v("name") ? "" : "Please write your name."); say(1, v("biz") ? "" : "Please write the name of your business."); say(2, v("to") ? "" : "Please write an email address or a phone number."); say(3, eng.length ? "" : "Please choose at least one."); say(4, ""); $(".out").hidden = true;
+      const bad = !v("name") ? el("name") : !v("biz") ? el("biz") : !v("to") ? el("to") : !eng.length ? $(".ck input") : null; if (bad) return bad.focus();
+      send.disabled = true; send.textContent = "Sending"; let r = null;
+      for (let n = 0; n < 2 && !(r && (r.ok || r.error !== "again")); n++) { const w = await begin(); if (!w) { r = null; break; } const wait = w.at + 3300 - Date.now(); if (wait > 0) await new Promise((ok) => setTimeout(ok, wait)); r = await call({ ticket: w.ticket, sum: w.sum, name: v("name"), business: v("biz"), contact: v("to"), kind: v("kind"), size: v("size"), products: eng, brand: v("brand"), text: v("text"), extra: el("x").value }); if (r && r.error === "again") work = null; }
+      send.disabled = false; send.textContent = "Send";
+      if (r && r.ok) { work = null; $("form").hidden = true; $(".sent h3").textContent = `Sent. Thank you, ${v("name")}.`; $(".senttext").textContent = `We have your request for ${v("biz")}. We answer to ${v("to")}.`; $(".sent").hidden = false; $(".sent h3").focus({ preventScroll: true }); $(".sent").scrollIntoView({ block: "center" }); return; }
+      const at = r && { name: 0, business: 1, contact: 2 }[r.error]; if (at != null) { say(at, r.message); return el(["name", "biz", "to"][at]).focus(); }
+      say(4, "It was not sent. " + (r && r.message ? r.message : "Check your internet and press Send again.")); mail = `Hello HV Verse team,\n\nwe would like to see a demo.\n\nBusiness: ${v("biz")}\nKind: ${v("kind")}\nPeople: ${v("size")}\nEngines: ${eng.join(", ")}\nBranding: ${v("brand")}${v("text") ? "\n\n" + v("text") : ""}\n\n${v("name")}\n${v("to")}`;
+      $(".mailtext").textContent = mail; $(".mailgo").href = `mailto:${to}?subject=` + encodeURIComponent("Demo for " + v("biz")) + "&body=" + encodeURIComponent(mail.replace(/\n/g, "\r\n")); $(".out").hidden = false;
     };
+    $(".again").onclick = () => { el("text").value = ""; $(".sent").hidden = true; $("form").hidden = false; el("text").focus(); };
     $(".mailcopy").onclick = (e) => copy(e.currentTarget, mail, $(".mailtext"));
     states.push([st, () => { if (!key) return; press($(".look"), $(`[data-look=${st.look}]`)); press($(".sw"), $(`[data-c="${st.colour}"]`)); draw(); }]);
   });
